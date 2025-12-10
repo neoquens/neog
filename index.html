@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udin Animasi + Love</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#ffb3d9; /* pink */
+        overflow:hidden;
+        font-family:Arial;
+    }
+
+    /* Tulisan UDIN bergerak */
+    .udin{
+        position:absolute;
+        top:20%;
+        font-size:60px;
+        font-weight:bold;
+        color:white;
+        text-shadow:0 0 10px #ff1a75;
+        animation: gerak 4s linear infinite;
+    }
+
+    @keyframes gerak{
+        0%{ transform:translateX(-100%); }
+        50%{ transform:translateX(100%); }
+        100%{ transform:translateX(-100%); }
+    }
+
+    /* Love button */
+    .love{
+        width:110px;
+        height:110px;
+        cursor:pointer;
+        animation: beat 1s infinite;
+        filter: drop-shadow(0 0 10px #ff3385);
+    }
+
+    @keyframes beat{
+        0%{ transform:scale(1); }
+        50%{ transform:scale(1.2); }
+        100%{ transform:scale(1); }
+    }
+
+    /* Popup foto */
+    .popup{
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,0.7);
+        display:none;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .popup img{
+        width:70%;
+        max-width:400px;
+        border-radius:20px;
+        box-shadow:0 0 25px white;
+        animation:muncul 0.4s ease;
+    }
+
+    @keyframes muncul{
+        0%{ transform:scale(0.3); opacity:0; }
+        100%{ transform:scale(1); opacity:1; }
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- Teks Udin bergerak -->
+    <div class="udin">UDIN ❤️</div>
+
+    <!-- Love tombol -->
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" class="love" id="loveBtn">
+
+    <!-- Popup foto -->
+    <div class="popup" id="fotoBox">
+        <img src="Udin.png" alt="Foto Udin">
+    </div>
+
+<script>
+    // Klik love → buka foto
+    document.getElementById("loveBtn").onclick = function(){
+        document.getElementById("fotoBox").style.display = "flex";
+    }
+
+    // Klik area gelap → tutup foto
+    document.getElementById("fotoBox").onclick = function(){
+        this.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
